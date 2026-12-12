@@ -16,6 +16,7 @@
 - 2026-10-26 · Digestion pools as a **liquid tile** (like water, but digestion acid). Fluid is set per tile (`fluid = …`; Gleba has water + wetland, Fulgora heavy oil), so a second liquid on Nauvis should work.
 - 2026-10-26 · A base's digestion pools = that base's resource stock.
 - 2026-10-26 · A growing district heart spreads more digestion pool around itself.
+- 2026-12-04 · Hive biology (how the hive works as a living system, no mechanics yet): food, breeding, castes, control, senses → brainstorm in [hive-biology-plan.md](hive-biology-plan.md), worked in small rounds.
 
 ## Parked
 
