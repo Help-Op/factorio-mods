@@ -4,6 +4,7 @@ Helper scripts and test mods. Not shipped. Test mods run in an isolated `--mod-d
 
 | Tool | What | Status | Used by |
 |------|------|--------|---------|
+| `connectome-sketch.py` | World layout sketch (connectome-layout CL1): neuron rings, spiral dendrites, sectors on/off, tiers, the first neuron next to spawn, the fringe, in plain Python (no numpy or PIL). Renders `connectome-<seed>-world.png` (64 tiles per pixel, colour by tier, cores marked) and `-spawn.png` (8 tiles per pixel, sector borders), prints counts. `python tools/connectome-sketch.py --out <dir> [--seed N --gap T --jitter J --size S --tag=_name]` | Current prototype | connectome-layout CL1 |
 | `check-paths.py` | Every file path in a `--dump-data` dump must exist | Current: run after prototype changes | CLAUDE.md |
 | `ht-map-check/` | Reads territories and brain bases, changes no data: one base per territory, brain on its point, water territories clean, stray enemies (more than 36 tiles from a base point or a moved base's spot, the anchor ring since OR-E8). Headless on tick 2 → `script-output/map-check-result.txt`; in game `/ht-map-check`, `/ht-map-nearest` | Current. Junction `mods/ht-map-check` for debug runs (gitignored) | territory-brain B2, B3 |
 | `ht-regrow-test/` | Regrowth: knocks pieces out of a base, `place_brain` in a water territory, runs `regrow` rounds. Needs `ht-map-check` (it generates the area) | Current headless regression test | territory-brain B5 |
