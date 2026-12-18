@@ -1,6 +1,6 @@
 # Connectome Layout (world layout)
 
-> **Status:** brainstorm 2026-12-18: macro layout, words and tiers decided (CL-D1–D17), nothing built · **Parent:** [territory-mapgen-plan.md](territory-mapgen-plan.md), [ring-layout-plan.md](ring-layout-plan.md) · **Next:** open questions with the user, one at a time (CL-Q6 next) · [Roadmap](roadmap.md)
+> **Status:** brainstorm 2026-12-18: macro layout, words and tiers, sizes, start, resources, gates decided (CL-D1–D25), nothing built · **Parent:** [territory-mapgen-plan.md](territory-mapgen-plan.md), [ring-layout-plan.md](ring-layout-plan.md) · **Next:** user reviews prototype steps CL1–CL4, then CL1 Python sketch · [Roadmap](roadmap.md)
 
 ## Goal
 
@@ -41,6 +41,14 @@ Chosen by the user 2026-12-18 (CL-D15).
 | CL-D15 | Words | Neural theme: **dendrite, neuron, Connectome, Cerebrum** (see Words). Rejected: ganglion, nerve, nervous system (user, 2026-12-18) |
 | CL-D16 | Tier count (CL-Q1) | **Tier = the neuron's ring in the Connectome (0 at the edge) + sectors from the dendrite tip.** One number for strength (units, HP, army size): tips of inner neurons start higher, bigger neurons climb further. Example at Epic: edge neuron 0 → ~3, middle neuron 3 → ~9, gargantuan tips ~6, Cerebrum ~15–20. Chosen over steps-from-tip only and over tier 0–4 per neuron + a rank (user, 2026-12-18) |
 | CL-D17 | Dendrite vs core | **Dendrite sectors and cores are different kinds**: a core never repeats on a dendrite, whatever its tier number. **Core kind per neuron size**: each size has its own core design, and the gargantuan core (the Cerebrum) is something different for sure. What each core is: CL-Q8 (user, 2026-12-18) |
+| CL-D18 | Size classes (CL-Q6) | **Four classes**, centre → edge: **gargantuan** (~6 500 tiles across, 1 ring: the Cerebrum's neuron), **large** (~3 600, 1 ring), **medium** (~2 500, 2 rings), **small** (~1 500, 2 rings). Rough count at Epic: ~8 large, ~40 medium, ~100 small. So four core designs (CL-D17). Chosen over 3 classes and over a size per ring (user, 2026-12-18) |
+| CL-D19 | Variation | **Every neuron is at least slightly different**: size varies a little within its class (~±20 %), on top of the per-neuron dendrite count, tightness, handedness and rotation (CL-D3) (user, 2026-12-18) |
+| CL-D20 | Start distance (CL-Q3) | **Next door**: the first dendrite tip sector touches the safe zone, as ring 0 does now (point ~200 tiles out). Pressure from the first minute. Suggested build (not decided): the Connectome centre ~25 000 tiles from spawn in a seeded direction, the small-neuron slot facing spawn forced to point its tip at spawn (user, 2026-12-18) |
+| CL-D21 | Starting patches | **Vanilla starting patches stay** in the starting area; the poor patches of CL-D11 begin past the safe zone (user, 2026-12-18) |
+| CL-D22 | Rich richness (CL-Q2) | **Richness grows with tier**: the deeper the sector, the richer its patches (e.g. ×2 at tier 0 up to ×20+ deep inside; numbers from a prototype and play). Chosen over a flat bonus (user, 2026-12-18) |
+| CL-D23 | Rich location (CL-Q2) | **Inside the sectors**, not in the gaps: you win the sector to mine it. Maybe, as with ring-2 uranium under a district, **something of the hive on top of each patch** (what: CL-Q9) (user, 2026-12-18) |
+| CL-D24 | Outside rule (CL-Q2) | **Many poor patches**: about the vanilla number of patches, low richness, so every type is easy to find but runs out fast; **poorer further out** in the fringe (CL-D10). Chosen over fewer patches with normal richness (user, 2026-12-18) |
+| CL-D25 | Ring gates (CL-Q4) | **Drop the tech gates**: no "no oil in ring 0" / "uranium from ring 2" rules any more; poor oil and uranium exist outside like everything else (CL-D11, CL-D24). The early challenges unlock *rich* resources, not access. Every other ring check becomes a tier check (CL-D6, CL-D13). Chosen over gates by distance from spawn and over tier-only gates (user, 2026-12-18) |
 
 ## Confirmed facts
 
@@ -52,21 +60,28 @@ Chosen by the user 2026-12-18 (CL-D15).
 ## Issues
 
 - **CL-I1** Much depends on `hostile_point_ring` today: oil from ring 1, uranium from ring 2, brain size, the challenges, `waves.ring_at`, `oil.lua`. Switching to tiers touches all of it (CL-Q4).
+- **CL-I5** With the gates gone (CL-D25), the oil-ring challenge (pre-oil weapons, OR-*) no longer gates oil: a player may have poor oil before the tier-1 fight. Re-check its reward and balance, and what `oil.lua`'s guaranteed ring-1 oil becomes (rich oil in the first dendrite's tier-1 sector?).
 - **CL-I2** The ring-0/1 challenges were tuned for enemies on all sides of spawn. At a dendrite tip they come from one side (CL-D13): re-check the balance.
 - **CL-I3** On an infinite map, poor patches everywhere may be enough to never attack. The gaps and the resource numbers must keep the pull inward (CL-Q2).
 - **CL-I4** Conflicts with hive biology **HB-D20** ("a few regions, very far out, each with a world brain; world brains talk to each other"). CL-D8 says one Connectome and one Cerebrum per world. Which one holds: CL-Q8.
 
 ## Steps
 
-Not planned yet. First the open questions, then a prototype step (noise for the neuron layer + a headless render of the territory map to an image).
+**Prototype** (planned 2026-12-18): see the layout before touching Hostile Territory. HT's map gen and scripts stay unchanged until CL4 is accepted; the migration (ring → tier code, resources, brain bases, scale slider; CL-I1, CL-I5) gets its own steps after that.
+
+- [ ] **CL1. Python sketch of the layout.** The layout maths in a Python script (`tools/connectome-sketch.py`): neuron rings around the centre with the four size classes (CL-D18) and ±20 % variation (CL-D19), the log-spiral dendrite test with per-neuron dendrite count, tightness, handedness and rotation (CL-D3, CL-D14), sector on/off per point with softened edges (CL-D4), tier per sector (CL-D16), the forced first neuron next door to spawn (CL-D20), the fading fringe (CL-D10). Renders PNGs (pure Python writer, no PIL installed): the whole Connectome (one pixel per ~64 tiles, colour by tier, cores marked) and a close-up of spawn (one pixel per ~8 tiles, sector borders). Seconds per try, so shapes are tuned here, not in the game. Answers CL-Q7. **Done when** the user has looked at the images and picked the shape parameters.
+- [ ] **CL2. Port to noise, in a test mod.** The CL1 maths as noise expressions in a test mod `tools/ht-connectome-test/` that overrides HT's territory noise (as `ht-layout-test` did; never loaded with HT's map gen in normal play). Exposes the neuron id, kind, tier and the territory id as named expressions. Scale from a custom autoplace control slider (CL-D12).
+- [ ] **CL3. Headless render + timing.** Headless run that samples the CL2 expressions with `calculate_tile_properties` (no chunk generation needed) on the CL1 grids, writes them to `script-output/`, and renders them with the CL1 script. **Pass:** same picture as the CL1 sketch for the same seed (noise matches the maths). Also: chunk generation time for ~400 chunks around spawn with the test mod vs HT now (CL-Q5).
+- [ ] **CL4. Look in game.** New map with the test mod: the first neuron's tip next to the safe zone (CL-D20), soft sector edges (CL-D4), the map view of a dendrite and a gap (chart a strip with `force.chart`). Feel notes from the user. **Done when** the user accepts the layout; then plan the migration steps.
 
 ## Open questions
 
 - ~~**CL-Q1** How many tiers a neuron has (by its size)~~ Answered by CL-D16, CL-D17. Still open: how sector difficulty grows per tier (which tiers get new content, which only scale).
-- **CL-Q2** Resource numbers: how poor outside, how rich inside, how fast the fringe runs dry.
-- **CL-Q3** Start guarantee: distance from spawn to the first dendrite tip, and how map gen places that first neuron.
-- **CL-Q4** Migration of the ring-based code (CL-I1): what each ring gate becomes.
+- **CL-Q2** Resource numbers: ~~rich inside~~ shape decided (CL-D22, CL-D23). Outside rule: CL-D24. Open: exact numbers (how poor, how rich, how fast the fringe runs dry), from a prototype and play.
+- ~~**CL-Q3** Start guarantee~~ Answered by CL-D20, CL-D21; how map gen places the first neuron is worked out in the prototype step (CL-Q7).
+- ~~**CL-Q4** What each ring gate becomes~~ Answered by CL-D25. The code migration itself (CL-I1) is a build step.
 - **CL-Q5** Engine checks: ~~`atan2`~~ and ~~per-world scale slider~~ confirmed (Confirmed facts, 2026-12-18). Still open: chunk generation time with the extra maths (measure in the prototype step).
-- **CL-Q6** Neuron sizes: how small at the edge, how big in the middle (follows from CL-D12), and how many size classes (CL-D17 gives each its own core).
+- ~~**CL-Q6** Neuron sizes and size classes~~ Answered by CL-D18, CL-D19.
 - **CL-Q7** Neuron layout maths: nearest neuron centre in the rings-around-a-centre layout (CL-D7) means checking neighbouring rings and angle slots; to work out in the prototype step.
+- **CL-Q9** What sits on top of a rich patch in a sector (CL-D23): a district-like hive structure as ring-2 uranium has, or something else? Ties into the core and brain brainstorm (CL-Q8).
 - **CL-Q8** The Cerebrum and the hierarchy between brains (name and role of a neuron's core brain, what the Cerebrum does, HB-D20 vs CL-D8): **fog**, its own brainstorm later (user, 2026-12-18). Ties into [hive-biology-plan.md](hive-biology-plan.md).
