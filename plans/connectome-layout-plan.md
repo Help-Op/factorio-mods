@@ -1,6 +1,6 @@
 # Connectome Layout (world layout)
 
-> **Status:** brainstorm 2026-12-18: macro layout and words decided (CL-D1–D15), nothing built · **Parent:** [territory-mapgen-plan.md](territory-mapgen-plan.md), [ring-layout-plan.md](ring-layout-plan.md) · **Next:** user picks the next open question (CL-Q1–Q8) · [Roadmap](roadmap.md)
+> **Status:** brainstorm 2026-12-18: macro layout, words and tiers decided (CL-D1–D17), nothing built · **Parent:** [territory-mapgen-plan.md](territory-mapgen-plan.md), [ring-layout-plan.md](ring-layout-plan.md) · **Next:** open questions with the user, one at a time (CL-Q6 next) · [Roadmap](roadmap.md)
 
 ## Goal
 
@@ -15,7 +15,8 @@ Make the world more interesting to explore, with places to live **between** dang
 | **Neuron** | A spiral cluster of sectors around a core. Name of the core's brain: open (CL-Q8) |
 | **Connectome** | The one super-cluster of neurons per world |
 | **Cerebrum** | The world brain, at the core of the central (gargantuan) neuron |
-| **Tier** | How hard a sector is: counted along its dendrite, replaces rings |
+| **Tier** | How strong a sector is: neuron ring + steps from the dendrite tip (CL-D16), replaces rings |
+| **Kind** | What a sector is: a dendrite sector or a core (CL-D17) |
 
 Chosen by the user 2026-12-18 (CL-D15).
 
@@ -38,10 +39,14 @@ Chosen by the user 2026-12-18 (CL-D15).
 | CL-D13 | First challenges | The current challenges move onto the **first dendrite tip**: tier 0 gets the ring-0 content, tier 1 the ring-1 swarm, and so on. Map gen guarantees a small neuron whose tip is near spawn (user, 2026-12-18) |
 | CL-D14 | Dendrite and gap width | **Balanced**: dendrites 1–2 sectors wide (thicker in bigger neurons), gaps ~1–2 sectors at the tips, narrowing towards the core (user, 2026-12-18) |
 | CL-D15 | Words | Neural theme: **dendrite, neuron, Connectome, Cerebrum** (see Words). Rejected: ganglion, nerve, nervous system (user, 2026-12-18) |
+| CL-D16 | Tier count (CL-Q1) | **Tier = the neuron's ring in the Connectome (0 at the edge) + sectors from the dendrite tip.** One number for strength (units, HP, army size): tips of inner neurons start higher, bigger neurons climb further. Example at Epic: edge neuron 0 → ~3, middle neuron 3 → ~9, gargantuan tips ~6, Cerebrum ~15–20. Chosen over steps-from-tip only and over tier 0–4 per neuron + a rank (user, 2026-12-18) |
+| CL-D17 | Dendrite vs core | **Dendrite sectors and cores are different kinds**: a core never repeats on a dendrite, whatever its tier number. **Core kind per neuron size**: each size has its own core design, and the gargantuan core (the Cerebrum) is something different for sure. What each core is: CL-Q8 (user, 2026-12-18) |
 
 ## Confirmed facts
 
 - The current layout ([nauvis-territory.lua](../mods/Hostile-territory/prototypes/planet/nauvis-territory.lua)): cells of G = 384 tiles, one jittered point each, a tile belongs to the nearest point (Manhattan, 3×3 cells), ring = grid layer from spawn. Territory `-1` = no territory (used by the safe zone).
+- 2.1 noise has **`atan2`** (installed docs `doc-html/auxiliary/noise-expressions.html`, 2026-12-18, game 2.1.21): the dendrite test can use polar angle.
+- Every autoplace control gives the noise **`control:<name>:frequency`, `:size` and `:richness`** (same docs; vanilla uses `control:enemy-base:size` in `data/base/prototypes/noise-expressions.lua`). A custom autoplace control is a per-world slider in the map generator, so it can carry the Connectome scale (CL-D12).
 - Fits hive biology HB-D10 ("one or more brains above all territories") and HB-D5 / HB-D9 (sector size fixed).
 
 ## Issues
@@ -57,11 +62,11 @@ Not planned yet. First the open questions, then a prototype step (noise for the 
 
 ## Open questions
 
-- **CL-Q1** How many tiers a neuron has (by its size), and how sector difficulty grows per tier.
+- ~~**CL-Q1** How many tiers a neuron has (by its size)~~ Answered by CL-D16, CL-D17. Still open: how sector difficulty grows per tier (which tiers get new content, which only scale).
 - **CL-Q2** Resource numbers: how poor outside, how rich inside, how fast the fringe runs dry.
 - **CL-Q3** Start guarantee: distance from spawn to the first dendrite tip, and how map gen places that first neuron.
 - **CL-Q4** Migration of the ring-based code (CL-I1): what each ring gate becomes.
-- **CL-Q5** Engine checks: does 2.1 noise have `atan2`? Can a per-world scale slider (custom autoplace control in the map generator) feed the noise (CL-D12)? Chunk generation time with the extra maths.
-- **CL-Q6** Neuron sizes: how small at the edge, how big in the middle (follows from CL-D12).
+- **CL-Q5** Engine checks: ~~`atan2`~~ and ~~per-world scale slider~~ confirmed (Confirmed facts, 2026-12-18). Still open: chunk generation time with the extra maths (measure in the prototype step).
+- **CL-Q6** Neuron sizes: how small at the edge, how big in the middle (follows from CL-D12), and how many size classes (CL-D17 gives each its own core).
 - **CL-Q7** Neuron layout maths: nearest neuron centre in the rings-around-a-centre layout (CL-D7) means checking neighbouring rings and angle slots; to work out in the prototype step.
 - **CL-Q8** The Cerebrum and the hierarchy between brains (name and role of a neuron's core brain, what the Cerebrum does, HB-D20 vs CL-D8): **fog**, its own brainstorm later (user, 2026-12-18). Ties into [hive-biology-plan.md](hive-biology-plan.md).
